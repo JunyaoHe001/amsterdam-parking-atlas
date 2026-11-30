@@ -4,6 +4,8 @@ import { RecordStore, readData, viewportRecords, aggregatePoints } from './lib/r
 
 const $ = id => document.getElementById(id);
 const EMPTY = { type:'FeatureCollection', features:[] };
+// Exact extent of postcode 1072 in the bundled CBS 2024 PC4 boundaries.
+const INSPECTION_BOUNDS = [[4.886077,52.348011],[4.899468,52.359991]];
 const GEO = {
   city: { label:'Municipality', singular:'Municipality', note:'Current municipality, including Weesp.' },
   districts: { label:'City districts', singular:'City district', note:'Current city districts, including Weesp.' },
@@ -220,7 +222,7 @@ function zoomSamples(){
   if(state.focus){
     const f=currentGeography.features.find(f=>f.properties.id===state.focus.id);
     if(f)flyBounds(featureBounds(f),18,{top:115,bottom:210,left:35,right:90});
-  }else flyBounds(manifest.inspection_example.bounds,17.3,{top:60,bottom:190,left:30,right:90});
+  }else flyBounds(INSPECTION_BOUNDS,17.3,{top:60,bottom:190,left:30,right:90});
   if(window.innerWidth<=860)closeMobileSidebar();
 }
 function closeMobileSidebar(){document.body.classList.remove('sidebar-open');$('mobile-layers').setAttribute('aria-expanded','false');}
