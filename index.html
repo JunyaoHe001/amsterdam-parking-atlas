@@ -13,7 +13,7 @@
   <link rel="preload" href="./vendor/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./vendor/maplibre-gl.css">
   <link rel="stylesheet" href="./vendor/leaflet.css">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2.0.1">
 </head>
 <body>
   <a class="skip-link" href="#map">Skip to map</a>
@@ -67,7 +67,7 @@
       </section>
 
       <section class="control-section parking-section">
-        <div class="section-heading"><h3>Parking units</h3><label class="switch"><input id="parking-toggle" type="checkbox" aria-label="Show recorded parking units"><span class="switch-track"></span></label></div>
+        <div class="section-heading"><h3>Parking units</h3><label class="switch"><input id="parking-toggle" type="checkbox" checked aria-label="Show recorded parking units"><span class="switch-track"></span></label></div>
         <p class="field-note">BGT parking-area histories and a municipal parking-bay snapshot. Different units; counts are not interchangeable.</p>
         <div id="parking-options" hidden>
           <label class="control-label" for="parking-source">Record source</label>
@@ -84,17 +84,16 @@
     <main class="map-shell" id="map-shell">
       <div id="map" role="region" aria-label="Interactive map of Amsterdam" tabindex="0"></div>
       <button id="mobile-layers" type="button" class="floating-button mobile-layers" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 10 6-10 6L2 9l10-6Zm-10 12 10 6 10-6M2 12l10 6 10-6"/></svg>Layers</button>
-      <div class="map-heading"><span class="map-place">AMSTERDAM, THE NETHERLANDS</span><div><span id="active-geography">Neighbourhoods</span><span class="map-heading-divider"></span><span id="active-count">518 boundaries</span></div></div>
       <div class="map-tools"><button id="home-map" type="button" class="map-tool" aria-label="Return to Amsterdam city extent" title="City extent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 11 9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button></div>
       <div class="coordinate-readout" id="coordinate-readout" aria-hidden="true">52.3702° N &nbsp; 4.8952° E</div>
 
-      <div class="map-intro" id="map-intro"><span class="eyebrow">A PARKING CHANGE RESEARCH DEMO</span><h2>Identify spaces.<br>Trace their records.</h2><p>Inspect parking footprints against aerial imagery, then follow their recorded history.</p><button type="button" id="explore-samples" class="primary-button">Inspect parking records <span class="button-plus" aria-hidden="true">+</span></button><span class="intro-caption">Real open data · dates kept explicit</span></div>
+      <div class="map-intro" id="map-intro" hidden><span class="eyebrow">A PARKING CHANGE RESEARCH DEMO</span><h2>Identify spaces.<br>Trace their records.</h2><p>Inspect parking footprints against aerial imagery, then follow their recorded history.</p><button type="button" id="explore-samples" class="primary-button">Inspect parking records <span class="button-plus" aria-hidden="true">+</span></button><span class="intro-caption">Real open data · dates kept explicit</span></div>
 
       <div id="parking-summary" class="parking-summary" hidden><span class="eyebrow">PARKING RECORDS</span><div class="summary-main"><strong id="parking-count">0</strong><span id="parking-count-label">parking units displayed</span></div><div class="summary-split"><span><i class="legend-dot open"></i><b id="open-count">0</b> recorded</span><span><i class="legend-dot ended"></i><b id="ended-count">0</b> ended</span><span><i class="legend-dot uncertain"></i><b id="uncertain-count">0</b> uncertain</span></div><p>Source objects at the selected date. Map points group at city scale.</p></div>
 
       <aside id="inspector" class="inspector" aria-label="Selected feature details" hidden><button type="button" id="close-inspector" class="close-button" aria-label="Close feature details">×</button><div id="inspector-content"></div></aside>
 
-      <div class="legend" id="map-legend"><div class="legend-title">MAP KEY</div><div id="legend-items"><span class="boundary-swatch"></span>Neighbourhood boundary</div><div id="legend-hint">Select an area for details</div></div>
+      <div class="legend" id="map-legend" role="note" aria-label="Map legend"><span class="legend-title">Legend</span><div id="legend-items"><span class="boundary-swatch"></span>Neighbourhood boundary</div><span id="legend-hint" class="sr-only">Select an area for details</span></div>
 
       <section class="time-panel" id="time-panel" aria-label="Registration date filter" hidden><div class="time-top"><div><span class="eyebrow" id="time-heading">REGISTRATION AT DATE</span><strong id="date-label">30 Nov 2026</strong></div><div class="date-entry"><label for="asof-date" class="sr-only">Registration date</label><input id="asof-date" type="date" min="2015-01-01" max="2026-11-30" value="2026-11-30"><button id="play-timeline" type="button" class="play-button" aria-label="Play registration timeline" title="Play timeline"><svg viewBox="0 0 20 20" fill="currentColor"><path d="m6 3 11 7-11 7z"/></svg></button></div></div><label for="time-slider" class="sr-only">Registration timeline</label><input id="time-slider" type="range" min="0" max="1" value="1"><div class="time-ticks"><span>2015</span><span>2020</span><span>2026</span></div><p id="time-note">Registration dates describe the database, not verified physical changes.</p></section>
 
@@ -108,6 +107,6 @@
   <noscript><div class="noscript">This research map needs JavaScript. Geography, processed parking files and processing documentation are available in the repository.</div></noscript>
   <script src="./vendor/maplibre-gl.js"></script>
   <script src="./vendor/leaflet.js"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2.0.1"></script>
 </body>
 </html>

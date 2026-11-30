@@ -8,7 +8,7 @@
   "municipal_snapshot_date": "2026-11-27",
   "default_view": {
     "geography": "neighbourhoods",
-    "parking": false,
+    "parking": true,
     "basemap": "aerial",
     "date": "2026-11-30",
     "source": "bgt"

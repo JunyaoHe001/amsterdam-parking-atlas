@@ -62,3 +62,31 @@
 @media(max-width:560px){.leaflet-top.leaflet-right{top:66px;right:4px}.leaflet-bottom.leaflet-left{bottom:77px;left:4px}.atlas-area-label{font-size:13px}.atlas-attribution{font-size:11px}}
 
 @media(max-width:560px){.site-title h1{font-size:18px;line-height:1.18}.site-title p{font-size:11px!important;line-height:1.3}.header-actions .demo-badge{display:none}.site-title{min-width:0}.masthead{gap:12px;padding:0 14px}.identity{min-width:26px}.header-actions{gap:8px}.header-actions .plain-button{display:none}}
+
+/* Compact map overlays: summary above, horizontal legend below the inspector. */
+.parking-summary{top:26px;left:26px;max-width:430px}
+.legend{display:flex;align-items:center;gap:14px;right:26px;bottom:72px;width:max-content;max-width:calc(100% - 52px);min-height:44px;padding:10px 14px;border:1px solid #ffffff91}
+.legend-title{margin:0;letter-spacing:.6px;white-space:nowrap}
+#legend-items{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.legend-row{margin:0;gap:0;white-space:nowrap;line-height:1.5}
+.legend-row .legend-dot{margin-right:6px}
+.time-panel{width:calc(100% - 430px);min-width:260px}
+.inspector{top:26px;max-height:calc(100% - 220px)}
+@media(max-width:1100px){
+  .time-panel{left:26px;right:26px;bottom:134px;width:calc(100% - 52px);max-width:650px;min-width:0}
+  .inspector{max-height:calc(100% - 350px)}
+  .has-selection .parking-summary{display:none}
+}
+@media(max-width:860px){
+  .parking-summary{top:82px;left:20px;max-width:calc(100% - 100px)}
+  .legend{right:20px;bottom:72px;max-width:calc(100% - 40px)}
+  .time-panel{left:20px;right:20px;bottom:134px;width:calc(100% - 40px)}
+  .inspector{top:82px;max-height:calc(100% - 410px)}
+}
+@media(max-width:560px){
+  .parking-summary{left:14px;max-width:calc(100% - 72px)}
+  .legend{right:14px;bottom:79px;max-width:calc(100% - 28px);gap:10px;padding:9px 12px}
+  #legend-items{gap:10px}
+  .time-panel{left:14px;right:14px;bottom:139px;width:calc(100% - 28px)}
+  .inspector{top:82px;max-height:calc(100% - 416px)}
+}

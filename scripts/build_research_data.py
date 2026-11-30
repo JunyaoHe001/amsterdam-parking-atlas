@@ -75,7 +75,7 @@ report['regime_date_fields_filled']={k:sum(r[k] is not None for rs in regimes.va
 manifest=json.loads((DIST/'data/manifest.json').read_text())
 manifest.update(schema_version='2.0.0',mode='research-demonstration',parking_is_synthetic=False,
                 title='Amsterdam Parking Space Evolution Map',
-                default_view={'geography':'neighbourhoods','parking':False,'basemap':'aerial','date':'2026-11-30','source':'bgt'},
+                default_view={'geography':'neighbourhoods','parking':True,'basemap':'aerial','date':'2026-11-30','source':'bgt'},
                 time_range=['2015-12-23','2026-11-30'])
 manifest['early_dates_note']='National publication in this transfer starts on 23 December 2015. Earlier object/registration dates remain in details; coverage is not a complete historical census.'
 manifest['display_geometry_note']='Parking display geometry repaired where necessary, simplified in RD metres (normally 0.1 m, reduced to 0.02 m or zero for area-sensitive objects), and rounded to 7 decimal places in WGS84. Original geometry remains in the local research archive.'

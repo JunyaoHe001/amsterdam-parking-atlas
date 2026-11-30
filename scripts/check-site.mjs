@@ -10,7 +10,7 @@ const manifest=JSON.parse(await readFile(path.join(dist,'data/manifest.json'),'u
 assert.equal(manifest.mode,'research-demonstration');
 assert.equal(manifest.default_view.geography,'neighbourhoods');
 assert.equal(manifest.default_view.basemap,'aerial');
-assert.equal(manifest.default_view.parking,false);
+assert.equal(manifest.default_view.parking,true);
 assert.equal(manifest.parking_is_synthetic,false);
 const report=JSON.parse(await readFile(path.join(dist,manifest.processing_report),'utf8'));
 let regimeRows=0;

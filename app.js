@@ -31,7 +31,7 @@ const BASEMAPS = {
   },
 };
 
-const state = { geography:'neighbourhoods',parking:false,source:'bgt',type:'all',date:'2026-11-30',
+const state = { geography:'neighbourhoods',parking:true,source:'bgt',type:'all',date:'2026-11-30',
   basis:'version',includeEnded:true,basemap:'aerial',labels:true,opacity:8,focus:null };
 let store, map, manifest, ready = false, boundarySequence = 0, parkingSequence = 0, selected = null;
 let visibleRecords=[], drawSequence=0;
@@ -76,7 +76,7 @@ function synchronizeURL() {
   if(!map || !ready)return;
   const q=new URLSearchParams();
   if(state.geography!=='neighbourhoods')q.set('geo',state.geography);
-  if(state.parking)q.set('parking','1');
+  if(state.parking!==manifest.default_view.parking)q.set('parking',state.parking?'1':'0');
   if(state.source!=='bgt')q.set('source',state.source);
   if(state.type!=='all')q.set('type',state.type);
   if(state.date!==manifest.default_view.date)q.set('date',state.date);
@@ -90,8 +90,9 @@ function synchronizeURL() {
 }
 function updateLegend() {
   if(state.parking){
+    const labels={open:'Recorded',ended:'Ended',uncertain:'Uncertain',snapshot:'Snapshot'};
     $('legend-items').innerHTML=(state.source==='municipal'?['snapshot']:['open','ended','uncertain']).map(k=>
-      `<div class="legend-row"><i class="legend-dot ${k==='snapshot'?'open':k}"></i>${esc(STATUS[k].label)}</div>`).join('');
+      `<span class="legend-row" title="${esc(STATUS[k].label)}" aria-label="${esc(STATUS[k].label)}"><i class="legend-dot ${k==='snapshot'?'open':k}" aria-hidden="true"></i>${labels[k]}</span>`).join('');
     $('legend-hint').textContent='City-scale points are grouped. Zoom in for individual footprints.';
   }else{
     $('legend-items').innerHTML=state.geography==='none'?'Open basemap':`<span class="boundary-swatch"></span>${esc(GEO[state.geography].singular)} boundary`;
@@ -129,14 +130,12 @@ async function setGeography(level,{keepFocus=false}={}){
     properties:{id:f.properties.id,name:f.properties.name}})));
   const count=data.features.length;
   $('geography-count').textContent=count.toLocaleString()+' areas';
-  $('active-geography').textContent=GEO[level].label;
-  $('active-count').textContent=count.toLocaleString()+' '+(count===1?'boundary':'boundaries');
   $('geography-note').textContent=GEO[level].note;
   const minLabelZoom=({city:8,districts:10,wards:12,neighbourhoods:13.5,postcode4:12.5,postcode6:15,none:0})[level];
   map.setLayerZoomRange('geography-labels',minLabelZoom,24);
   map.setPaintProperty('geography-lines','line-width',level==='postcode6'?.65:level==='districts'?1.25:.9);
   updateLabels();updateLegend();synchronizeURL();
-  if(state.parking)await renderParking();
+  if(state.parking&&ready)await renderParking();
 }
 function updateAreaFocus(){
   $('area-focus').hidden=!state.focus;
@@ -360,7 +359,7 @@ function bindControls(){
   $('reset-view').onclick=guarded(async()=>{
     stopPlayback();state.date=manifest.default_view.date;state.source='bgt';state.type='all';state.basis='version';state.includeEnded=true;state.focus=null;state.labels=true;state.opacity=8;
     $('search').value='';$('parking-source').value='bgt';$('parking-type').value='all';$('date-basis').value='version';$('include-ended').checked=true;$('boundary-labels').checked=true;$('boundary-opacity').value='8';$('opacity-value').textContent='8%';
-    map.setPaintProperty('geography-fill','fill-opacity',.08);setBasemap('aerial');updateAreaFocus();closeInspector();await setParking(false);await setGeography('neighbourhoods');fitCity();closeMobileSidebar();
+    map.setPaintProperty('geography-fill','fill-opacity',.08);setBasemap('aerial');updateAreaFocus();closeInspector();await setParking(manifest.default_view.parking);await setGeography('neighbourhoods');fitCity();closeMobileSidebar();
   });
 }
 
@@ -437,7 +436,7 @@ async function start(){
   manifest=await loadJSON('./data/manifest.json');store=new RecordStore(manifest);
   const query=new URLSearchParams(location.search);
   if(GEO[query.get('geo')])state.geography=query.get('geo');
-  state.parking=query.get('parking')==='1';
+  state.parking=query.has('parking')?query.get('parking')!=='0':manifest.default_view.parking;
   if(query.get('source')==='municipal')state.source='municipal';
   if(query.get('type'))state.type=query.get('type');
   if(BASEMAPS[query.get('base')])state.basemap=query.get('base');
@@ -455,7 +454,8 @@ async function start(){
   const lng=Number(query.get('lng')),lat=Number(query.get('lat')),zoom=Number(query.get('z'));
   if(query.has('lng')&&query.has('lat')&&query.has('z')&&lng>=4.5&&lng<=5.35&&lat>=52.1&&lat<=52.7&&zoom>=8&&zoom<=20)map.jumpTo({center:[lng,lat],zoom});
   else fitCity();
-  $('map-loading').hidden=true;ready=true;synchronizeURL();
+  ready=true;if(state.parking)await drawParking();
+  $('map-loading').hidden=true;synchronizeURL();
 }
 start().catch(error=>{
   console.error(error);$('map-loading').classList.add('error');
