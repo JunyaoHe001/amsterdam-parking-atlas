@@ -90,3 +90,6 @@
   .time-panel{left:14px;right:14px;bottom:139px;width:calc(100% - 28px)}
   .inspector{top:82px;max-height:calc(100% - 416px)}
 }
+
+/* Keep the opening guide clear while parking footprints remain enabled. */
+.intro-visible .legend{display:none}

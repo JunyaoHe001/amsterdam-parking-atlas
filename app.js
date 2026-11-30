@@ -36,7 +36,7 @@ const BASEMAPS = {
 const state = { geography:'neighbourhoods',parking:true,source:'bgt',type:'all',date:'2026-11-30',
   basis:'version',includeEnded:true,basemap:'aerial',labels:true,opacity:8,focus:null };
 let store, map, manifest, ready = false, boundarySequence = 0, parkingSequence = 0, selected = null;
-let visibleRecords=[], drawSequence=0;
+let visibleRecords=[], drawSequence=0, introDismissed=false;
 let viewRecords = [], playback = null, toastTimer, searchTimer, satelliteErrors = 0, satelliteLoaded = false, satelliteRecovery;
 const geoCache = new Map(), dataCache = new Map();
 let currentGeography = EMPTY;
@@ -208,10 +208,18 @@ async function renderParking(){
   }
   synchronizeURL();
 }
-async function setParking(enabled,{zoom=false}={}){
+function updateParkingOverlays(){
+  const introVisible=!introDismissed;
+  $('map-intro').hidden=!introVisible;
+  $('parking-summary').hidden=!state.parking||introVisible;
+  $('time-panel').hidden=!state.parking||introVisible;
+  $('map-shell').classList.toggle('intro-visible',introVisible);
+}
+function dismissIntro(){introDismissed=true;updateParkingOverlays();}
+async function setParking(enabled,{zoom=false,preserveIntro=false}={}){
   state.parking=enabled;$('parking-toggle').checked=enabled;
-  $('parking-options').hidden=!enabled;$('time-panel').hidden=!enabled;
-  $('parking-summary').hidden=!enabled;$('map-intro').hidden=enabled;
+  if(!preserveIntro)introDismissed=enabled;
+  $('parking-options').hidden=!enabled;updateParkingOverlays();
   $('map-shell').classList.toggle('parking-visible',enabled);
   if(!enabled){stopPlayback();closeInspector();}
   await renderParking();
@@ -219,6 +227,7 @@ async function setParking(enabled,{zoom=false}={}){
   synchronizeURL();
 }
 function zoomSamples(){
+  dismissIntro();
   if(state.focus){
     const f=currentGeography.features.find(f=>f.properties.id===state.focus.id);
     if(f)flyBounds(featureBounds(f),18,{top:115,bottom:210,left:35,right:90});
@@ -231,6 +240,7 @@ function closeInspector(){
   if(map?.getSource('selection')){setSourceData('selection',[]);setSourceData('selection-point',[]);}
 }
 function openInspector(kind,feature){
+  dismissIntro();
   selected={kind,feature};$('inspector').hidden=false;$('map-shell').classList.add('has-selection');
   setSourceData('selection',[feature]);
   setSourceData('selection-point',kind==='parking'?[{...feature,geometry:{type:'Point',coordinates:featureCenter(feature)}}]:[]);
@@ -359,9 +369,9 @@ function bindControls(){
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='amsterdam-parking-records-'+state.source+'-'+effectiveDate+'.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
   });
   $('reset-view').onclick=guarded(async()=>{
-    stopPlayback();state.date=manifest.default_view.date;state.source='bgt';state.type='all';state.basis='version';state.includeEnded=true;state.focus=null;state.labels=true;state.opacity=8;
+    stopPlayback();introDismissed=false;state.date=manifest.default_view.date;state.source='bgt';state.type='all';state.basis='version';state.includeEnded=true;state.focus=null;state.labels=true;state.opacity=8;
     $('search').value='';$('parking-source').value='bgt';$('parking-type').value='all';$('date-basis').value='version';$('include-ended').checked=true;$('boundary-labels').checked=true;$('boundary-opacity').value='8';$('opacity-value').textContent='8%';
-    map.setPaintProperty('geography-fill','fill-opacity',.08);setBasemap('aerial');updateAreaFocus();closeInspector();await setParking(manifest.default_view.parking);await setGeography('neighbourhoods');fitCity();closeMobileSidebar();
+    map.setPaintProperty('geography-fill','fill-opacity',.08);setBasemap('aerial');updateAreaFocus();closeInspector();await setParking(manifest.default_view.parking,{preserveIntro:true});await setGeography('neighbourhoods');fitCity();closeMobileSidebar();
   });
 }
 
@@ -452,7 +462,7 @@ async function start(){
   await setGeography(state.geography,{keepFocus:true});
   const focus=query.get('area');
   if(focus){const found=currentGeography.features.find(f=>f.properties.id===focus);if(found)state.focus={level:state.geography,id:focus,name:found.properties.name};}
-  updateAreaFocus();bindControls();setBasemap(state.basemap);await setParking(state.parking);
+  updateAreaFocus();bindControls();setBasemap(state.basemap);await setParking(state.parking,{preserveIntro:true});
   const lng=Number(query.get('lng')),lat=Number(query.get('lat')),zoom=Number(query.get('z'));
   if(query.has('lng')&&query.has('lat')&&query.has('z')&&lng>=4.5&&lng<=5.35&&lat>=52.1&&lat<=52.7&&zoom>=8&&zoom<=20)map.jumpTo({center:[lng,lat],zoom});
   else fitCity();
