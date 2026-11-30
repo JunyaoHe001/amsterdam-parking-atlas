@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0.0",
+  "capture_date": "2026-11-30",
+  "input_crs": "EPSG:28992",
+  "web_crs": "EPSG:4326",
+  "original_files_modified": false,
+  "source_rows_deleted": 0,
+  "display_geometry_tolerance_m": 0.1,
+  "note": "Registration endpoints are not verified construction, removal or policy intervention dates.",
+  "tables": {
+    "bgt": {
+      "input_rows": 73107,
+      "unique_object_ids": 51333,
+      "invalid_original_geometry": 0,
+      "repaired_geometry": 0,
+      "repair_max_area_delta_m2": 0,
+      "original_vertices": 17364313,
+      "display_vertices": 855563,
+      "max_simplification_area_delta_m2": 11.200809485975697,
+      "projection_repairs": 0,
+      "geography_unassigned": {
+        "city": 16,
+        "districts": 16,
+        "wards": 16,
+        "neighbourhoods": 17,
+        "postcode4": 34,
+        "postcode6": 121
+      },
+      "source_date_ranges": {
+        "creation_date": {
+          "filled": 73107,
+          "first_local_date": "2005-12-23",
+          "last_local_date": "2026-11-25"
+        },
+        "termination_date": {
+          "filled": 15108,
+          "first_local_date": "2016-01-28",
+          "last_local_date": "2026-11-26"
+        },
+        "tijdstip_registratie": {
+          "filled": 73107,
+          "first_local_date": "2005-12-23",
+          "last_local_date": "2026-11-26"
+        },
+        "eind_registratie": {
+          "filled": 29328,
+          "first_local_date": "2016-01-28",
+          "last_local_date": "2026-11-26"
+        },
+        "lv_publicatiedatum": {
+          "filled": 73107,
+          "first_local_date": "2015-12-23",
+          "last_local_date": "2026-11-26"
+        }
+      },
+      "multiple_feature_interval_groups": 7554,
+      "equivalent_interval_groups": 7554,
+      "competing_interval_groups": 0,
+      "parking_versions": 72913,
+      "nonparking_context_versions": 194,
+      "output_rows": 73107,
+      "spatial_chunks": 19,
+      "web_gzip_bytes": 28457816
+    },
+    "municipal": {
+      "input_rows": 260339,
+      "unique_object_ids": 260339,
+      "invalid_original_geometry": 752,
+      "repaired_geometry": 752,
+      "repair_max_area_delta_m2": 0.012719657036761589,
+      "original_vertices": 1807744,
+      "display_vertices": 1464834,
+      "max_simplification_area_delta_m2": 9.679550002634642,
+      "projection_repairs": 3,
+      "geography_unassigned": {
+        "city": 0,
+        "districts": 0,
+        "wards": 0,
+        "neighbourhoods": 0,
+        "postcode4": 278,
+        "postcode6": 624
+      },
+      "source_date_ranges": {},
+      "output_rows": 260339,
+      "spatial_chunks": 18,
+      "web_gzip_bytes": 57837905,
+      "reported_capacity_sum": 261250.0
+    }
+  },
+  "checks": {
+    "all_input_rows_preserved": true,
+    "all_web_polygons_valid": true,
+    "no_historical_dates_inferred_for_municipal_snapshot": true,
+    "regimes_joined_by_parent_record_hash": true,
+    "all_transferred_non_geometry_source_columns_retained": true
+  },
+  "regime_rows": 40258,
+  "regime_date_fields_filled": {
+    "r__beginDatum": 0,
+    "r__eindDatum": 0
+  }
+}

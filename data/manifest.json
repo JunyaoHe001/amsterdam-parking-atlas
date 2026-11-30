@@ -1,0 +1,759 @@
+{
+  "schema_version": "2.0.0",
+  "mode": "research-demonstration",
+  "generated_at": "2026-11-30",
+  "parking_is_synthetic": false,
+  "boundary_is_synthetic": false,
+  "parking_object_count": 51333,
+  "municipal_snapshot_date": "2026-11-27",
+  "default_view": {
+    "geography": "neighbourhoods",
+    "parking": false,
+    "basemap": "aerial",
+    "date": "2026-11-30",
+    "source": "bgt"
+  },
+  "bounds": [
+    [
+      4.7287589277186655,
+      52.27797660913283
+    ],
+    [
+      5.107693332999837,
+      52.43106382971276
+    ]
+  ],
+  "layers": {
+    "city": {
+      "path": "./data/boundaries/city.geojson",
+      "features": 1,
+      "bytes": 23076,
+      "sha256": "aff8e5e88423446e3712eace45ab88e34fa8273af1334fae6e4d56ea9aaf23ce",
+      "encoding": "json"
+    },
+    "districts": {
+      "path": "./data/boundaries/districts.geojson",
+      "features": 9,
+      "bytes": 56668,
+      "sha256": "500b0b7215c4ddee99fd8301f34972453e9d12f849db9daa1683de09f2aab064",
+      "encoding": "json"
+    },
+    "wards": {
+      "path": "./data/boundaries/wards.geojson",
+      "features": 110,
+      "bytes": 254307,
+      "sha256": "0b2280d502f770a0e896151407b073593c58516aa0c476239cb436d90195152e",
+      "encoding": "json"
+    },
+    "neighbourhoods": {
+      "path": "./data/boundaries/neighbourhoods.geojson",
+      "features": 518,
+      "bytes": 924109,
+      "sha256": "a2bd0661c7a008a83e381b43680606d9c22da5b9b9bf1993c56a37cffea156c2",
+      "encoding": "json"
+    },
+    "postcode4": {
+      "path": "./data/boundaries/postcode4.geojson",
+      "features": 115,
+      "bytes": 382381,
+      "sha256": "5acefc6bb85ddedf6ceed7f62043cec3868225d9ccea2f197c810d88df53e5bf",
+      "encoding": "json"
+    },
+    "postcode6": {
+      "features": 19303,
+      "bytes": 12872585,
+      "sha256": "a347cfb0686e93f877086248a5559a592fe178d345549de269fc98d0e498a104",
+      "encoding": "json",
+      "logical_path": "./data/boundaries/postcode6.geojson",
+      "parts": [
+        {
+          "path": "./data/boundaries/postcode6.geojson.part00",
+          "bytes": 4000000,
+          "sha256": "c82e1100d1e1eb7ed91c14f9aa41296d66ec7b490fbcc3c8af81818885f32cbe"
+        },
+        {
+          "path": "./data/boundaries/postcode6.geojson.part01",
+          "bytes": 4000000,
+          "sha256": "cbe7a0d4141fc8b2b929443c3dae84f9c0dfe1be7e59d0929ab28b2ecca17b55"
+        },
+        {
+          "path": "./data/boundaries/postcode6.geojson.part02",
+          "bytes": 4000000,
+          "sha256": "456a6aedfb16a9c764b7fc75ea2fb6eeec0f9bec2b76e15c1b7a0fdd0e03c884"
+        },
+        {
+          "path": "./data/boundaries/postcode6.geojson.part03",
+          "bytes": 872585,
+          "sha256": "bb6a1795eb446fb990e0aba8fcd969f98c7c0f5efe0383e3fd343dd484589864"
+        }
+      ]
+    },
+    "parking_bgt": {
+      "index": {
+        "bytes": 6293811,
+        "sha256": "dec3cfce3df009d15fc1afbafb429aa7cdff7a1f7757a6812bce169eb9f64a04",
+        "uncompressed_bytes": 27726780,
+        "encoding": "gzip-json",
+        "logical_path": "./data/parking/bgt-index.json.gz",
+        "parts": [
+          {
+            "path": "./data/parking/bgt-index.json.gz.part00",
+            "bytes": 4000000,
+            "sha256": "e883327d24aa1ba83337be9e76b714a1cd96cf10d124de7cae891c7da5041664"
+          },
+          {
+            "path": "./data/parking/bgt-index.json.gz.part01",
+            "bytes": 2293811,
+            "sha256": "9aad038880a2f781977015ddf6f32bb6c7264f092942ebc98323d235e363a449"
+          }
+        ]
+      },
+      "chunks": {
+        "22_96": {
+          "path": "./data/parking/bgt-22_96.json.gz",
+          "bytes": 215500,
+          "sha256": "136c72710faafebea7482418ca90bd1d99956e5b9877998ac6300eaab613de2a",
+          "uncompressed_bytes": 2887102,
+          "features": 742,
+          "bounds": [
+            4.7710229,
+            52.3345713,
+            4.8001886,
+            52.3517887
+          ],
+          "encoding": "gzip-json"
+        },
+        "22_97": {
+          "path": "./data/parking/bgt-22_97.json.gz",
+          "bytes": 1023934,
+          "sha256": "7df8d8cc92a1b98487d9f6690ed4d020403c7fe7a290c049c765617ca0e5991e",
+          "uncompressed_bytes": 13445791,
+          "features": 3354,
+          "bounds": [
+            4.7581645,
+            52.3510699,
+            4.800489,
+            52.3962342
+          ],
+          "encoding": "gzip-json"
+        },
+        "22_98": {
+          "path": "./data/parking/bgt-22_98.json.gz",
+          "bytes": 59538,
+          "sha256": "40acc4349d59c1f84dc9c6ae5ed8b0ae09a529dd48275e603b920c8f8270c0ea",
+          "uncompressed_bytes": 795271,
+          "features": 201,
+          "bounds": [
+            4.7355791,
+            52.3958935,
+            4.7978979,
+            52.428768
+          ],
+          "encoding": "gzip-json"
+        },
+        "23_96": {
+          "path": "./data/parking/bgt-23_96.json.gz",
+          "bytes": 1694906,
+          "sha256": "b21600e56673d14fa5c51b56eabe01e4f0e36dcfa9620520c0ebc3afe263768e",
+          "uncompressed_bytes": 21040663,
+          "features": 5196,
+          "bounds": [
+            4.7999538,
+            52.3211149,
+            4.8738729,
+            52.3522076
+          ],
+          "encoding": "gzip-json"
+        },
+        "23_97": {
+          "bytes": 5086533,
+          "sha256": "dfea6ab95c4e89677c2c38e9582e730ddbce36c303f459e3e77f3cd19924b5e7",
+          "uncompressed_bytes": 65237684,
+          "features": 16239,
+          "bounds": [
+            4.7994183,
+            52.3513952,
+            4.8740751,
+            52.396505
+          ],
+          "encoding": "gzip-json",
+          "logical_path": "./data/parking/bgt-23_97.json.gz",
+          "parts": [
+            {
+              "path": "./data/parking/bgt-23_97.json.gz.part00",
+              "bytes": 4000000,
+              "sha256": "72141bdf903a89bf90911853be2648726b27c3a1468ddcf2825021bc06b651eb"
+            },
+            {
+              "path": "./data/parking/bgt-23_97.json.gz.part01",
+              "bytes": 1086533,
+              "sha256": "0f6dac1912c09e54e40bae70dae96787f8bf87e75c99b8755ea28e6f5fd2ac42"
+            }
+          ]
+        },
+        "23_98": {
+          "path": "./data/parking/bgt-23_98.json.gz",
+          "bytes": 117227,
+          "sha256": "20f60e347b7ac56157632165ccdd2fdb3d873affee86ac29121e6042c61b3f1c",
+          "uncompressed_bytes": 1394200,
+          "features": 344,
+          "bounds": [
+            4.7993724,
+            52.3964547,
+            4.8733964,
+            52.4289409
+          ],
+          "encoding": "gzip-json"
+        },
+        "24_95": {
+          "path": "./data/parking/bgt-24_95.json.gz",
+          "bytes": 112866,
+          "sha256": "05c034f0a29d263053041e3eceee33afb3555d9cc4e96a96e12084734da93553",
+          "uncompressed_bytes": 1472634,
+          "features": 367,
+          "bounds": [
+            4.9311439,
+            52.2919356,
+            4.9478918,
+            52.3072942
+          ],
+          "encoding": "gzip-json"
+        },
+        "24_96": {
+          "path": "./data/parking/bgt-24_96.json.gz",
+          "bytes": 2396642,
+          "sha256": "7cb52d2acfb54c19e782eea9f697097e10c89ad1a28c2f2e055877b4d50eb74e",
+          "uncompressed_bytes": 31677075,
+          "features": 7919,
+          "bounds": [
+            4.8733708,
+            52.3070773,
+            4.9474051,
+            52.3524251
+          ],
+          "encoding": "gzip-json"
+        },
+        "24_97": {
+          "bytes": 5609669,
+          "sha256": "a2366992827ab6e78fc2a3cf1bf1631878672d18f23626d1a5c4f6143b99fea8",
+          "uncompressed_bytes": 73711351,
+          "features": 18535,
+          "bounds": [
+            4.8725668,
+            52.351635,
+            4.9471337,
+            52.3972992
+          ],
+          "encoding": "gzip-json",
+          "logical_path": "./data/parking/bgt-24_97.json.gz",
+          "parts": [
+            {
+              "path": "./data/parking/bgt-24_97.json.gz.part00",
+              "bytes": 4000000,
+              "sha256": "07b25e9a43cab97b44898a0e2cfc84c24803fc8755e8284f177909b62f3ff634"
+            },
+            {
+              "path": "./data/parking/bgt-24_97.json.gz.part01",
+              "bytes": 1609669,
+              "sha256": "3ac3818452389a5f81164a06bb81799be0502063df745c314b6d5c8ca8f61b23"
+            }
+          ]
+        },
+        "24_98": {
+          "path": "./data/parking/bgt-24_98.json.gz",
+          "bytes": 1673086,
+          "sha256": "332bdd62e92ba62e78be97fa888c12712527fd718fcd03ceab2a68d87887da4f",
+          "uncompressed_bytes": 22065818,
+          "features": 5589,
+          "bounds": [
+            4.8718429,
+            52.3963727,
+            4.9466051,
+            52.4254774
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_95": {
+          "path": "./data/parking/bgt-25_95.json.gz",
+          "bytes": 1054753,
+          "sha256": "f4a8c9a24273afb3f2123ca407679feea5a06d49bd2c142f4114d2dd6f1fb010",
+          "uncompressed_bytes": 15007856,
+          "features": 3837,
+          "bounds": [
+            4.9468724,
+            52.2799803,
+            5.0201727,
+            52.3073972
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_96": {
+          "path": "./data/parking/bgt-25_96.json.gz",
+          "bytes": 932911,
+          "sha256": "161170fef60c51bc86e978526886449f6d0124e6072567ec4e94e611580b5909",
+          "uncompressed_bytes": 11998257,
+          "features": 2993,
+          "bounds": [
+            4.9465357,
+            52.3071525,
+            5.0188546,
+            52.3525691
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_97": {
+          "path": "./data/parking/bgt-25_97.json.gz",
+          "bytes": 827972,
+          "sha256": "f703640d1be731671711d778373d32571bf506a087e66487a12d7643dbe6e3aa",
+          "uncompressed_bytes": 11380314,
+          "features": 2896,
+          "bounds": [
+            4.9458681,
+            52.3519568,
+            5.0197693,
+            52.3971571
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_98": {
+          "path": "./data/parking/bgt-25_98.json.gz",
+          "bytes": 67886,
+          "sha256": "bd68044f02e63ee6cd8888a6ec3ce2bd3bc932515dfaa3f88a34af71f781052c",
+          "uncompressed_bytes": 956251,
+          "features": 245,
+          "bounds": [
+            4.9462848,
+            52.396877,
+            4.9916593,
+            52.4244703
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_95": {
+          "path": "./data/parking/bgt-26_95.json.gz",
+          "bytes": 460202,
+          "sha256": "b53a8e71a397c9463ee0f69a99478649970d31b3cd687d351b02b0153bf3f09b",
+          "uncompressed_bytes": 6219981,
+          "features": 1603,
+          "bounds": [
+            5.0225522,
+            52.2800132,
+            5.0905705,
+            52.3082163
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_96": {
+          "path": "./data/parking/bgt-26_96.json.gz",
+          "bytes": 815916,
+          "sha256": "34b91b2cd4f2d43a53816aff2bead1d4fafcac2ace08ff7c05071d8f515f8a85",
+          "uncompressed_bytes": 11591049,
+          "features": 3006,
+          "bounds": [
+            5.0209611,
+            52.3070077,
+            5.0642164,
+            52.3524235
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_97": {
+          "path": "./data/parking/bgt-26_97.json.gz",
+          "bytes": 2849,
+          "sha256": "86f5623cd783083ae0b2682d0b2c6d2f1b8a53ca95461e83b4d25e6d6fea0c0a",
+          "uncompressed_bytes": 26405,
+          "features": 7,
+          "bounds": [
+            5.0211725,
+            52.3522634,
+            5.0289452,
+            52.3562512
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_98": {
+          "path": "./data/parking/bgt-26_98.json.gz",
+          "bytes": 10036,
+          "sha256": "3a7903218b52881a81734ae63481f9dfe557d684b07079b5cee4da99e3b5c464",
+          "uncompressed_bytes": 126326,
+          "features": 32,
+          "bounds": [
+            5.0224939,
+            52.4068061,
+            5.0672786,
+            52.4137702
+          ],
+          "encoding": "gzip-json"
+        },
+        "27_95": {
+          "path": "./data/parking/bgt-27_95.json.gz",
+          "bytes": 1579,
+          "sha256": "2680c19cdfa1ed693ba391ce202263b61112f53378247d9477835a3de95c6c6e",
+          "uncompressed_bytes": 8867,
+          "features": 2,
+          "bounds": [
+            5.0963693,
+            52.2845518,
+            5.0968067,
+            52.284843
+          ],
+          "encoding": "gzip-json"
+        }
+      },
+      "features": 73107,
+      "objects": 51333
+    },
+    "parking_municipal": {
+      "index": {
+        "bytes": 17181126,
+        "sha256": "d5adba5ebe830ea000edb1fd3503f48ab201cbbcef9dc61b30646514bf3ee35f",
+        "uncompressed_bytes": 87545181,
+        "encoding": "gzip-json",
+        "logical_path": "./data/parking/municipal-index.json.gz",
+        "parts": [
+          {
+            "path": "./data/parking/municipal-index.json.gz.part00",
+            "bytes": 4000000,
+            "sha256": "0ac7623c5e8267a4141d6753212ac66e215b2672eddc723bfd084b9ffbde028f"
+          },
+          {
+            "path": "./data/parking/municipal-index.json.gz.part01",
+            "bytes": 4000000,
+            "sha256": "c2cae553baae7082801a3285078433462cfc00163a9e608d8b168f17b146def1"
+          },
+          {
+            "path": "./data/parking/municipal-index.json.gz.part02",
+            "bytes": 4000000,
+            "sha256": "8d8d4a9d0e9bec3252b20926fee007bd8c1b514bc7c40b1aba5f04ef9488c493"
+          },
+          {
+            "path": "./data/parking/municipal-index.json.gz.part03",
+            "bytes": 4000000,
+            "sha256": "48a85d490fc64b2be5ea74dc21d9fbb1dbf5fb0dc8002858a52dd84a051f686c"
+          },
+          {
+            "path": "./data/parking/municipal-index.json.gz.part04",
+            "bytes": 1181126,
+            "sha256": "1bf65db76591ebea5b3e7d422a1160ab3bff10eb02009945516c8e57c2a869f9"
+          }
+        ]
+      },
+      "chunks": {
+        "22_96": {
+          "path": "./data/parking/municipal-22_96.json.gz",
+          "bytes": 595211,
+          "sha256": "26f91ab96f83569d84194e21199f1c39697cde2029e5c8ef092f21a52de756b4",
+          "uncompressed_bytes": 7311496,
+          "features": 4193,
+          "bounds": [
+            4.7702665,
+            52.3345713,
+            4.8002211,
+            52.3514469
+          ],
+          "encoding": "gzip-json"
+        },
+        "22_97": {
+          "path": "./data/parking/municipal-22_97.json.gz",
+          "bytes": 2271758,
+          "sha256": "acd17df5df7f8a9341d9a6c4b84046ae1518b0d6dadbe6df2c282971945a940d",
+          "uncompressed_bytes": 25978494,
+          "features": 14957,
+          "bounds": [
+            4.7618066,
+            52.351272,
+            4.8001253,
+            52.3962288
+          ],
+          "encoding": "gzip-json"
+        },
+        "22_98": {
+          "path": "./data/parking/municipal-22_98.json.gz",
+          "bytes": 34143,
+          "sha256": "b162d008429b9f067d3c8bd706b263cee6d6d5eb6c3449962a7abfd8d738b86f",
+          "uncompressed_bytes": 420174,
+          "features": 248,
+          "bounds": [
+            4.735579,
+            52.3962921,
+            4.7959806,
+            52.422534
+          ],
+          "encoding": "gzip-json"
+        },
+        "23_96": {
+          "path": "./data/parking/municipal-23_96.json.gz",
+          "bytes": 3670104,
+          "sha256": "fe70feb01faa3bf447c92e8f5f19997e38a9fb5d5b40e82b86868efbb039f562",
+          "uncompressed_bytes": 43537991,
+          "features": 24449,
+          "bounds": [
+            4.8002018,
+            52.3214245,
+            4.8738178,
+            52.3517977
+          ],
+          "encoding": "gzip-json"
+        },
+        "23_97": {
+          "bytes": 9474452,
+          "sha256": "67b550fdd4ace64131c74348888c4cc3dd1414554e855720eabd3355406f8982",
+          "uncompressed_bytes": 103765507,
+          "features": 58608,
+          "bounds": [
+            4.7996047,
+            52.3514326,
+            4.8734936,
+            52.3966007
+          ],
+          "encoding": "gzip-json",
+          "logical_path": "./data/parking/municipal-23_97.json.gz",
+          "parts": [
+            {
+              "path": "./data/parking/municipal-23_97.json.gz.part00",
+              "bytes": 4000000,
+              "sha256": "cffa0b9d08f957a9a52a7d2f5998ada5b53d8e3b674c3e1cd80b6f5cbe841086"
+            },
+            {
+              "path": "./data/parking/municipal-23_97.json.gz.part01",
+              "bytes": 4000000,
+              "sha256": "1cbccfeb2ebd54eb3ca23f0dd1e3fb2bed3957abdadda63831d816f0cfc09bcb"
+            },
+            {
+              "path": "./data/parking/municipal-23_97.json.gz.part02",
+              "bytes": 1474452,
+              "sha256": "7e8ea04e9cb434739bd908f44c97ac50fcec8e810947e1ec60bff7fcbd76712c"
+            }
+          ]
+        },
+        "23_98": {
+          "path": "./data/parking/municipal-23_98.json.gz",
+          "bytes": 162877,
+          "sha256": "e4f41f0b837474079214ae4d47436a6a2bfbe86a13dc2a35ebbe34b180448dfc",
+          "uncompressed_bytes": 2012348,
+          "features": 1179,
+          "bounds": [
+            4.7993724,
+            52.3965845,
+            4.8729814,
+            52.4291888
+          ],
+          "encoding": "gzip-json"
+        },
+        "24_95": {
+          "path": "./data/parking/municipal-24_95.json.gz",
+          "bytes": 62033,
+          "sha256": "c233a75c9e33f52378573a5bad3403b82e2812023e63e3d8aba6ab1e52755f61",
+          "uncompressed_bytes": 768745,
+          "features": 436,
+          "bounds": [
+            4.9338335,
+            52.2947544,
+            4.9453607,
+            52.3070761
+          ],
+          "encoding": "gzip-json"
+        },
+        "24_96": {
+          "bytes": 5177346,
+          "sha256": "9a478b7a16243aa003e41b09abca082b11ce426f792547b1da3c6a74324715ed",
+          "uncompressed_bytes": 59095785,
+          "features": 32972,
+          "bounds": [
+            4.8735089,
+            52.3070962,
+            4.9472424,
+            52.3521173
+          ],
+          "encoding": "gzip-json",
+          "logical_path": "./data/parking/municipal-24_96.json.gz",
+          "parts": [
+            {
+              "path": "./data/parking/municipal-24_96.json.gz.part00",
+              "bytes": 4000000,
+              "sha256": "56411e845a8c78d61bb795454da6980ec568160a05f70f89ae15009e4758ec90"
+            },
+            {
+              "path": "./data/parking/municipal-24_96.json.gz.part01",
+              "bytes": 1177346,
+              "sha256": "73613abc343e041f1a63922131f4fe539cb1faa9d6724d6ba462b21ca99a2434"
+            }
+          ]
+        },
+        "24_97": {
+          "bytes": 8887893,
+          "sha256": "a674a7a0728144ac24e9d5f4deb0f623c5ef0a51a02a69bcbc4226e05f914e33",
+          "uncompressed_bytes": 94922594,
+          "features": 51964,
+          "bounds": [
+            4.8730071,
+            52.3517985,
+            4.9468558,
+            52.3970281
+          ],
+          "encoding": "gzip-json",
+          "logical_path": "./data/parking/municipal-24_97.json.gz",
+          "parts": [
+            {
+              "path": "./data/parking/municipal-24_97.json.gz.part00",
+              "bytes": 4000000,
+              "sha256": "26472a7adeb6061c086a6a63ad234d358d03bc97e96c6fc44a537d3add92f8ff"
+            },
+            {
+              "path": "./data/parking/municipal-24_97.json.gz.part01",
+              "bytes": 4000000,
+              "sha256": "39fd65d81b4eca64f6102b988775c25a84405cb2e515e834f46eeba49676fdf5"
+            },
+            {
+              "path": "./data/parking/municipal-24_97.json.gz.part02",
+              "bytes": 887893,
+              "sha256": "9642c732e9a5b1d67f039fc3a2cb83558b54bfab0e83ba12f4fdb226206b5835"
+            }
+          ]
+        },
+        "24_98": {
+          "path": "./data/parking/municipal-24_98.json.gz",
+          "bytes": 3290683,
+          "sha256": "fa8b3323957b703a5ce023f7166db4eb41069caedc72b72f68c6fdece3af0f8a",
+          "uncompressed_bytes": 38406133,
+          "features": 22198,
+          "bounds": [
+            4.8727188,
+            52.3967349,
+            4.9464302,
+            52.4254744
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_95": {
+          "path": "./data/parking/municipal-25_95.json.gz",
+          "bytes": 1913603,
+          "sha256": "c8bbda141eafbe2254636a72c12b235582ec2754184260219ae85de59f1e0989",
+          "uncompressed_bytes": 24392104,
+          "features": 13844,
+          "bounds": [
+            4.9479768,
+            52.2890699,
+            5.0201694,
+            52.3073863
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_96": {
+          "path": "./data/parking/municipal-25_96.json.gz",
+          "bytes": 1873838,
+          "sha256": "264ee38947ea71ff82838520e9f0b4c2ca14616d93939749c5820b2ee9802309",
+          "uncompressed_bytes": 22428622,
+          "features": 12866,
+          "bounds": [
+            4.9468904,
+            52.306814,
+            5.0187592,
+            52.3523077
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_97": {
+          "path": "./data/parking/municipal-25_97.json.gz",
+          "bytes": 1597832,
+          "sha256": "3e8d216dc3070453e0d18c9cc10b5fdb6b4cc3ddae1b63251924ace42e3e8ee3",
+          "uncompressed_bytes": 18966551,
+          "features": 10857,
+          "bounds": [
+            4.9464205,
+            52.352074,
+            5.0176355,
+            52.3970856
+          ],
+          "encoding": "gzip-json"
+        },
+        "25_98": {
+          "path": "./data/parking/municipal-25_98.json.gz",
+          "bytes": 183272,
+          "sha256": "415182ba0c28a6cb9a2d3d4e63c458a890b8b1fd5cd682a2f27fdd7129147379",
+          "uncompressed_bytes": 2249825,
+          "features": 1300,
+          "bounds": [
+            4.9463636,
+            52.3970131,
+            4.9675926,
+            52.4100487
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_95": {
+          "path": "./data/parking/municipal-26_95.json.gz",
+          "bytes": 447836,
+          "sha256": "bf5854a214028c3068ab038b589a6d0c7277f17743cb4d9bc249487e62235bf6",
+          "uncompressed_bytes": 5395818,
+          "features": 3150,
+          "bounds": [
+            5.0316657,
+            52.2800682,
+            5.0649727,
+            52.3074899
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_96": {
+          "path": "./data/parking/municipal-26_96.json.gz",
+          "bytes": 1004567,
+          "sha256": "cc74a3328f77d64127ecc5f58c077073da440b927b64e046c4131916962453d5",
+          "uncompressed_bytes": 12119533,
+          "features": 7062,
+          "bounds": [
+            5.0210495,
+            52.3074193,
+            5.0580985,
+            52.3231326
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_97": {
+          "path": "./data/parking/municipal-26_97.json.gz",
+          "bytes": 1294,
+          "sha256": "617d058d1526f07837b8802f602ee968e51e7220873e6ac003b9127466bc5eb2",
+          "uncompressed_bytes": 8426,
+          "features": 5,
+          "bounds": [
+            5.0281351,
+            52.3958488,
+            5.0282494,
+            52.3959625
+          ],
+          "encoding": "gzip-json"
+        },
+        "26_98": {
+          "path": "./data/parking/municipal-26_98.json.gz",
+          "bytes": 8037,
+          "sha256": "95bbedfae6a4d5240fe12962d9e814b72aa406d6c1a75b8ccd88ec2fd0990c5c",
+          "uncompressed_bytes": 87315,
+          "features": 51,
+          "bounds": [
+            5.0218364,
+            52.4013736,
+            5.0479128,
+            52.4137191
+          ],
+          "encoding": "gzip-json"
+        }
+      },
+      "features": 260339,
+      "objects": 260339
+    }
+  },
+  "time_range": [
+    "2015-12-23",
+    "2026-11-30"
+  ],
+  "geography_sources": {
+    "municipal": "https://api.data.amsterdam.nl/v1/docs/datasets/gebieden.html",
+    "postcode": "https://www.pdok.nl/ogc-webservices/-/article/cbspostcode6"
+  },
+  "display_geometry_note": "Parking display geometry repaired where necessary, simplified in RD metres (normally 0.1 m, reduced to 0.02 m or zero for area-sensitive objects), and rounded to 7 decimal places in WGS84. Original geometry remains in the local research archive.",
+  "registration_note": "BGT registration intervals are not verified dates of physical parking removal.",
+  "title": "Amsterdam Parking Space Evolution Map",
+  "early_dates_note": "National publication in this transfer starts on 23 December 2015. Earlier object/registration dates remain in details; coverage is not a complete historical census.",
+  "processing_report": "./data/processing-report.json",
+  "source_transfer_manifest_sha256": "610d29fcd54ce2897cf66c526a88d63e6ce0b5cca2736fa2781758ad43f5b767"
+}

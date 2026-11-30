@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f3b">
+  <meta name="description" content="A research demonstration by Junyao He: identifying Amsterdam parking spaces and tracing recorded change using BGT histories, municipal records and open aerial imagery.">
+  <meta property="og:title" content="Amsterdam Parking Space Evolution Map | Junyao He">
+  <meta property="og:description" content="Identify Amsterdam parking spaces and inspect recorded change using real open data and aerial imagery.">
+  <meta property="og:type" content="website">
+  <title>Amsterdam Parking Space Evolution Map · Junyao He</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#map">Skip to map</a>
+  <header class="masthead">
+    <a class="identity" href="https://junyaohe001.github.io/" target="_blank" rel="noopener" aria-label="Junyao He's academic website">
+      <span class="monogram">JH<span></span></span>
+      <span><strong>Junyao He</strong><small>RESEARCH DEMO</small></span>
+    </a>
+    <div class="site-title"><h1>Amsterdam <em>Parking Space Evolution Map</em></h1><p>Identifying parking spaces · tracing recorded change</p></div>
+    <nav class="header-actions" aria-label="Research demo navigation">
+      <span class="demo-badge">Research demo</span>
+      <button type="button" class="plain-button data-notes-button">Data &amp; methods</button>
+      <button type="button" id="share-view" class="icon-button" aria-label="Copy a link to this map view" title="Copy view link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button>
+    </nav>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Map layers and filters">
+      <div class="sidebar-intro"><span class="eyebrow">IDENTIFYING PARKING SPACE</span><h2>A closer look at<br>urban parking space.</h2><p>Trace parking footprints and their recorded changes across Amsterdam.</p></div>
+      <div class="search-wrap"><label for="search" class="sr-only">Find an area, street or parking object</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Area, postcode, street or object ID" autocomplete="off" aria-controls="search-results"><div id="search-results" class="search-results" hidden></div></div>
+      <div id="area-focus" class="area-focus" hidden><span id="area-focus-label"></span><button id="clear-area-focus" type="button" aria-label="Clear area focus">×</button></div>
+
+      <section class="control-section basemap-section">
+        <div class="section-heading"><h3>Basemap</h3><span class="section-meta">Open imagery</span></div>
+        <div class="basemap-options" role="group" aria-label="Basemap">
+          <button data-basemap="aerial" class="basemap-option active" aria-pressed="true"><span class="basemap-thumb aerial-thumb"></span><span>Aerial</span></button>
+          <button data-basemap="satellite" class="basemap-option" aria-pressed="false"><span class="basemap-thumb satellite-thumb"></span><span>Satellite</span></button>
+          <button data-basemap="light" class="basemap-option" aria-pressed="false"><span class="basemap-thumb light-thumb"></span><span>Map</span></button>
+        </div>
+        <p class="field-note" id="basemap-note">PDOK · latest high-resolution aerial image</p>
+      </section>
+
+      <section class="control-section">
+        <div class="section-heading"><h3>Geography</h3><span class="section-meta" id="geography-count">518 areas</span></div>
+        <label class="sr-only" for="geography">Boundary level</label>
+        <div class="select-wrap"><select id="geography">
+          <option value="city">Municipality</option>
+          <option value="districts">City districts · stadsdelen</option>
+          <option value="wards">Wards · wijken</option>
+          <option value="neighbourhoods" selected>Neighbourhoods · buurten</option>
+          <optgroup label="Postal statistical areas">
+            <option value="postcode4">Postal areas · PC4</option>
+            <option value="postcode6">Postal areas · PC6</option>
+          </optgroup>
+          <option value="none">No boundaries</option>
+        </select></div>
+        <div class="inline-controls"><label class="check-label"><input id="boundary-labels" type="checkbox" checked><span>Area labels</span></label><button id="fit-city" class="text-button" type="button">City extent</button></div>
+        <label class="range-label" for="boundary-opacity"><span>Boundary fill</span><output id="opacity-value" for="boundary-opacity">8%</output></label>
+        <input id="boundary-opacity" type="range" min="0" max="45" value="8" aria-label="Boundary fill opacity">
+        <p class="field-note" id="geography-note">Current municipal neighbourhoods · buurten.</p>
+      </section>
+
+      <section class="control-section parking-section">
+        <div class="section-heading"><h3>Parking units</h3><label class="switch"><input id="parking-toggle" type="checkbox" aria-label="Show recorded parking units"><span class="switch-track"></span></label></div>
+        <p class="field-note">BGT parking-area histories and a municipal parking-bay snapshot. Different units; counts are not interchangeable.</p>
+        <div id="parking-options" hidden>
+          <label class="control-label" for="parking-source">Record source</label>
+          <div class="select-wrap"><select id="parking-source"><option value="bgt">BGT parking-area histories</option><option value="municipal">Municipal parking-bay snapshot</option></select></div>
+          <label class="control-label" for="parking-type">Recorded arrangement</label><div class="select-wrap"><select id="parking-type"><option value="all">All arrangements</option></select></div>
+          <div id="bgt-options"><label class="control-label" for="date-basis">Dates shown</label><div class="select-wrap"><select id="date-basis"><option value="version">Map record dates</option><option value="object">Object start and end dates</option></select></div><label class="check-label ended-control"><input id="include-ended" type="checkbox" checked><span>Also show records that have ended</span></label></div>
+          <button id="zoom-samples" type="button" class="text-button sample-zoom">Inspect a street example</button>
+        </div>
+      </section>
+
+      <div class="sidebar-bottom"><button type="button" id="reset-view" class="text-button">Reset view</button><a href="./data/manifest.json" target="_blank" rel="noopener">Data manifest</a></div>
+    </aside>
+
+    <main class="map-shell" id="map-shell">
+      <div id="map" role="region" aria-label="Interactive map of Amsterdam" tabindex="0"></div>
+      <button id="mobile-layers" type="button" class="floating-button mobile-layers" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 10 6-10 6L2 9l10-6Zm-10 12 10 6 10-6M2 12l10 6 10-6"/></svg>Layers</button>
+      <div class="map-heading"><span class="map-place">AMSTERDAM, THE NETHERLANDS</span><div><span id="active-geography">Neighbourhoods</span><span class="map-heading-divider"></span><span id="active-count">518 boundaries</span></div></div>
+      <div class="map-tools"><button id="home-map" type="button" class="map-tool" aria-label="Return to Amsterdam city extent" title="City extent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 11 9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button></div>
+      <div class="coordinate-readout" id="coordinate-readout" aria-hidden="true">52.3702° N &nbsp; 4.8952° E</div>
+
+      <div class="map-intro" id="map-intro"><span class="eyebrow">A PARKING CHANGE RESEARCH DEMO</span><h2>Identify spaces.<br>Trace their records.</h2><p>Inspect parking footprints against aerial imagery, then follow their recorded history.</p><button type="button" id="explore-samples" class="primary-button">Inspect parking records <span class="button-plus" aria-hidden="true">+</span></button><span class="intro-caption">Real open data · dates kept explicit</span></div>
+
+      <div id="parking-summary" class="parking-summary" hidden><span class="eyebrow">PARKING RECORDS</span><div class="summary-main"><strong id="parking-count">0</strong><span id="parking-count-label">parking units displayed</span></div><div class="summary-split"><span><i class="legend-dot open"></i><b id="open-count">0</b> recorded</span><span><i class="legend-dot ended"></i><b id="ended-count">0</b> ended</span><span><i class="legend-dot uncertain"></i><b id="uncertain-count">0</b> uncertain</span></div><p>Source objects at the selected date. Map points group at city scale.</p></div>
+
+      <aside id="inspector" class="inspector" aria-label="Selected feature details" hidden><button type="button" id="close-inspector" class="close-button" aria-label="Close feature details">×</button><div id="inspector-content"></div></aside>
+
+      <div class="legend" id="map-legend"><div class="legend-title">MAP KEY</div><div id="legend-items"><span class="boundary-swatch"></span>Neighbourhood boundary</div><div id="legend-hint">Select an area for details</div></div>
+
+      <section class="time-panel" id="time-panel" aria-label="Registration date filter" hidden><div class="time-top"><div><span class="eyebrow" id="time-heading">REGISTRATION AT DATE</span><strong id="date-label">30 Nov 2026</strong></div><div class="date-entry"><label for="asof-date" class="sr-only">Registration date</label><input id="asof-date" type="date" min="2015-01-01" max="2026-11-30" value="2026-11-30"><button id="play-timeline" type="button" class="play-button" aria-label="Play registration timeline" title="Play timeline"><svg viewBox="0 0 20 20" fill="currentColor"><path d="m6 3 11 7-11 7z"/></svg></button></div></div><label for="time-slider" class="sr-only">Registration timeline</label><input id="time-slider" type="range" min="0" max="1" value="1"><div class="time-ticks"><span>2015</span><span>2020</span><span>2026</span></div><p id="time-note">Registration dates describe the database, not verified physical changes.</p></section>
+
+      <div class="map-bottom-line"><span class="demo-indicator">RESEARCH DEMO</span><span id="vintage-note">Latest aerial imagery · geography 2026</span><button type="button" class="data-notes-button">Sources &amp; interpretation</button></div>
+      <div class="map-loading" id="map-loading" role="status"><span class="loading-spinner"></span>Preparing the research map…</div>
+      <div id="toast" class="toast" role="status" hidden></div>
+    </main>
+  </div>
+
+  <dialog id="data-dialog" aria-labelledby="data-dialog-title"><button class="close-button" id="close-data-dialog" type="button" aria-label="Close data and methods">×</button><span class="eyebrow">ABOUT THIS RESEARCH DEMO</span><h2 id="data-dialog-title">Identifying parking spaces,<br>tracing recorded change.</h2><p class="dialog-lead">A research demonstration by Junyao He, combining detailed spatial data, record linkage and temporal validation as a starting point for studying parking-space transformation. Aerial imagery supports visual inspection; the footprints and dates come from official records.</p><div class="method-grid"><section><h3>Two sources, different spatial units</h3><p>73,107 BGT historical versions include 72,913 parking-area versions and 194 subsequent non-parking versions. The municipal snapshot contains 260,339 parking-bay or group records dated 27 November 2026, with 40,258 linked use rules. These sources describe different units and cannot be compared as simple parking-space counts.</p></section><section><h3>What is identified here?</h3><p>The demo locates registered parking footprints and helps inspect potential changes across versions. It does not yet identify the replacement land use, link a change to a specific policy, or estimate policy effects. Different object IDs may reflect renumbering, splitting or merging; cross-ID continuity has not been inferred.</p></section><section><h3>What do the date options mean?</h3><p><strong>Map record dates</strong> show versions registered at the selected date. <strong>Object start and end dates</strong> use the recorded object life span, with geometry limited to versions already registered by that date. End dates are exclusive. Initial registration, corrections and delayed updates can differ from events on the ground. The municipal snapshot has no historical life span.</p></section><section><h3>How are versions and geometry treated?</h3><p>One representative version is drawn per source object. Equivalent feature variants remain in the details; competing footprints or intervals are flagged. All transferred source rows, timestamps, attributes and non-sensitive use rules are preserved in spatial data files. Invalid municipal polygons are repaired for display and flagged. Display geometry is simplified in metres; original geometries remain in the research archive.</p></section><section><h3>Geography and coverage</h3><p>Municipality, stadsdelen, wijken and buurten are current Gemeente Amsterdam boundaries. PC4 and PC6 are CBS statistical postal areas (2024), clipped to the current municipality; they are not administrative tiers. These boundary and imagery vintages stay fixed when the record date changes. Early records are not a complete historical census.</p></section><section><h3>Reproducible data preparation</h3><p>The collection was captured on 30 November 2026. The <a href="./data/processing-report.json" target="_blank" rel="noopener">processing report</a> documents version conflicts, geometry repairs and row counts; the <a href="./data/manifest.json" target="_blank" rel="noopener">data manifest</a> contains checksums. Full source fields and exact timestamps can be inspected for each object.</p></section></div><section class="imagery-notes"><h3>Sources and open basemaps</h3><ul><li><a href="https://api.pdok.nl/lv/bgt/ogc/v1" target="_blank" rel="noopener">PDOK / Kadaster BGT</a> · national topographic registration histories · CC BY 4.0.</li><li><a href="https://api.data.amsterdam.nl/v1/docs/datasets/parkeervakken.html" target="_blank" rel="noopener">Gemeente Amsterdam parking records</a> and <a href="https://api.data.amsterdam.nl/v1/docs/datasets/gebieden.html" target="_blank" rel="noopener">municipal boundaries</a> · public municipal data · the endpoint documentation does not specify a dataset licence.</li><li><a href="https://www.pdok.nl/introductie/-/article/cbspostcode6" target="_blank" rel="noopener">CBS / PDOK statistical postal areas</a> · 2024 · CC BY 4.0.</li><li><a href="https://www.pdok.nl/introductie/-/article/pdok-luchtfoto-rgb-open-" target="_blank" rel="noopener">PDOK / Beeldmateriaal Nederland</a> · latest public aerial orthophoto · CC BY 4.0. Aircraft imagery for inspecting small footprints.</li><li><a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noopener">Sentinel-2 / ESA WorldCover</a> · 2021 median satellite composite · 10 m · CC BY 4.0. Historical record dates do not change this image.</li><li><a href="https://www.pdok.nl/introductie/-/article/brt-achtergrondkaart" target="_blank" rel="noopener">PDOK / Kadaster BRT</a> · open topographic basemap. Provider attribution remains on the map.</li></ul></section><div class="dialog-footer"><a href="https://junyaohe001.github.io/" target="_blank" rel="noopener">Junyao He · research &amp; publications</a><button id="download-demo" class="secondary-button" type="button">Download visible parking records</button></div></dialog>
+  <noscript><div class="noscript">This research map needs JavaScript. Geography, processed parking files and processing documentation are available in the repository.</div></noscript>
+  <script src="./vendor/maplibre-gl.js"></script>
+  <script src="./vendor/leaflet.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

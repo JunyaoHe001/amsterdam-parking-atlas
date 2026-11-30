@@ -1,0 +1,11 @@
+{
+  "name": "amsterdam-parking-space-evolution",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A reproducible research demo identifying Amsterdam parking spaces and tracing recorded change.",
+  "scripts": {
+    "check": "node scripts/check-site.mjs && node --test tests/*.test.mjs",
+    "build": "node scripts/check-site.mjs"
+  }
+}
