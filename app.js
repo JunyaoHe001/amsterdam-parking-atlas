@@ -220,7 +220,7 @@ function zoomSamples(){
   if(state.focus){
     const f=currentGeography.features.find(f=>f.properties.id===state.focus.id);
     if(f)flyBounds(featureBounds(f),18,{top:115,bottom:210,left:35,right:90});
-  }else map.flyTo({center:[4.8837,52.3746],zoom:17.3,duration:reduceMotion?0:1100});
+  }else flyBounds(manifest.inspection_example.bounds,17.3,{top:60,bottom:190,left:30,right:90});
   if(window.innerWidth<=860)closeMobileSidebar();
 }
 function closeMobileSidebar(){document.body.classList.remove('sidebar-open');$('mobile-layers').setAttribute('aria-expanded','false');}

@@ -755,5 +755,19 @@
   "title": "Amsterdam Parking Space Evolution Map",
   "early_dates_note": "National publication in this transfer starts on 23 December 2015. Earlier object/registration dates remain in details; coverage is not a complete historical census.",
   "processing_report": "./data/processing-report.json",
-  "source_transfer_manifest_sha256": "610d29fcd54ce2897cf66c526a88d63e6ce0b5cca2736fa2781758ad43f5b767"
+  "source_transfer_manifest_sha256": "610d29fcd54ce2897cf66c526a88d63e6ce0b5cca2736fa2781758ad43f5b767",
+  "inspection_example": {
+    "postcode4": "1072",
+    "geography_vintage": "2024",
+    "bounds": [
+      [
+        4.886077,
+        52.348011
+      ],
+      [
+        4.899468,
+        52.359991
+      ]
+    ]
+  }
 }
